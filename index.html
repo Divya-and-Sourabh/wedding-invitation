@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17120f" />
+  <meta name="description" content="A cinematic wedding invitation." />
+  <title>Divya & Sourabh - Our Wedding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-loader" aria-hidden="true">
+    <div class="loader-mark">Divya <span>&</span> Sourabh</div>
+  </div>
+
+  <header class="topbar">
+    <a class="monogram" href="#top" aria-label="Back to top">Top &#8593</a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music">
+      <span class="music-dot"></span>
+      <span id="musicLabel">Music</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO / OPENING VIDEO -->
+    <section class="hero" aria-label="Opening">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline poster="assets/images/hero-poster.svg">
+        <source src="assets/video/wedding.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-fallback" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+
+      <div class="hero-content reveal">
+        <p class="eyebrow">THE BEGINNING OF FOREVER</p>
+        <h1>Divya<i>&</i>Sourabh</h1>
+        <p class="hero-date">30 · 01 · 2027</p>
+        <a class="scroll-cue" href="#invitation">Scroll to enter <span>↓</span></a>
+      </div>
+    </section>
+
+    <!-- INVITATION -->
+    <section class="section invitation" id="invitation">
+      <div class="ornament">✦</div>
+      <p class="eyebrow reveal">WITH LOVE & JOY</p>
+      <h2 class="display reveal">We invite you<br>to celebrate with us.</h2>
+      <p class="body-copy reveal">
+        Two hearts, two families, one beautiful beginning.
+        We would be honoured to have you with us as we start this new chapter together.
+      </p>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="section story">
+      <div class="story-image image-placeholder reveal">
+        <img src="assets/images/story-1.svg" alt="Temporary story image placeholder">
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow reveal">OUR STORY</p>
+        <h2 class="display reveal">A little bit<br>of us.</h2>
+        <p class="body-copy reveal">
+          Replace this text with your story. We’ll later turn this into a beautifully paced,
+          cinematic section with image reveals and subtle parallax.
+        </p>
+      </div>
+    </section>
+
+    <!-- DATE + COUNTDOWN -->
+    <section class="section date-section">
+      <p class="eyebrow reveal">SAVE THE DATE</p>
+      <h2 class="display reveal">30 January 2027</h2>
+      <p class="body-copy reveal">The countdown begins.</p>
+
+      <div class="countdown reveal" id="countdown" data-date="2027-01-30T18:00:00+05:30">
+        <div><strong id="days">00</strong><span>Days</span></div>
+        <div><strong id="hours">00</strong><span>Hours</span></div>
+        <div><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="section events">
+      <p class="eyebrow reveal">THE CELEBRATIONS</p>
+      <h2 class="display reveal">Join us for<br>every moment.</h2>
+
+      <div class="event-list">
+        <article class="event-card reveal">
+          <span class="event-number">01</span>
+          <div>
+            <p class="event-type">HALDI</p>
+            <h3>Golden Beginnings</h3>
+            <p>30 January · 11:00 AM</p>
+            <p class="muted">The Garden House · Mumbai</p>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <span class="event-number">02</span>
+          <div>
+            <p class="event-type">SANGEET</p>
+            <h3>An Evening of Music</h3>
+            <p>30 January · 7:00 PM</p>
+            <p class="muted">The Grand Ballroom · Mumbai</p>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <span class="event-number">03</span>
+          <div>
+            <p class="event-type">WEDDING</p>
+            <h3>Our Forever Begins</h3>
+            <p>30 January · 6:00 PM</p>
+            <p class="muted">The Garden House · Mumbai</p>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <span class="event-number">04</span>
+          <div>
+            <p class="event-type">RECEPTION</p>
+            <h3>Celebrate With Us</h3>
+            <p>30 January · 8:30 PM</p>
+            <p class="muted">The Grand Ballroom · Mumbai</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery">
+      <p class="eyebrow reveal">MEMORIES</p>
+      <h2 class="display reveal">Moments we<br>want to share.</h2>
+      <div class="gallery-grid">
+        <img class="reveal" src="assets/images/gallery-1.svg" alt="Temporary gallery placeholder">
+        <img class="reveal" src="assets/images/gallery-2.svg" alt="Temporary gallery placeholder">
+        <img class="reveal" src="assets/images/gallery-3.svg" alt="Temporary gallery placeholder">
+        <img class="reveal" src="assets/images/gallery-4.svg" alt="Temporary gallery placeholder">
+      </div>
+    </section>
+
+    <!-- VENUE -->
+    <section class="section venue">
+      <div class="venue-panel reveal">
+        <p class="eyebrow">THE VENUE</p>
+        <h2 class="display">The Garden House</h2>
+        <p class="body-copy">123 Example Road, Mumbai, Maharashtra</p>
+        <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener">Get Directions ↗</a>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section rsvp">
+      <p class="eyebrow reveal">KINDLY RSVP</p>
+      <h2 class="display reveal">Will you<br>celebrate with us?</h2>
+      <p class="body-copy reveal">Whatsapp RSVP text here if needed</p>
+      <a
+        class="button button-large reveal"
+        href="https://wa.me/910000000000?text=Hello%20Divya%20%26%20Sourabh!%20I%27d%20love%20to%20attend%20your%20wedding."
+        target="_blank"
+        rel="noopener"
+      >RSVP on WhatsApp ↗</a>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing">
+      <div class="closing-shade"></div>
+      <div class="closing-content reveal">
+        <p class="eyebrow">WITH LOVE</p>
+        <h2>Divya <i>&</i> Sourabh</h2>
+        <p>30 · 01 · 2027</p>
+        <span>We can't wait to celebrate with you.</span>
+      </div>
+    </section>
+  </main>
+
+  <audio id="backgroundMusic" loop preload="none">
+    <source src="assets/audio/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

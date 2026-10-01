@@ -1,0 +1,2 @@
+Replace this file with your background track named music.mp3.
+The site intentionally requires a tap before audio starts.
