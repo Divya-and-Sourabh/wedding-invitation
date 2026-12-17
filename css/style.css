@@ -246,9 +246,9 @@ a {
 
 .hero-date {
   margin: 35px 0 0;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   letter-spacing: .3em;
-  color: #6b474b;
+  color: #f4e5d7;
 }
 
 .scroll-cue {
@@ -259,7 +259,7 @@ a {
   margin-top: 70px;
   text-decoration: none;
   color: rgba(255, 250, 244, .88);
-  font-size: .65rem;
+  font-size: .99rem;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
