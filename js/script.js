@@ -26,13 +26,52 @@ const observer = new IntersectionObserver(
 revealElements.forEach((element) => observer.observe(element));
 
 // Background music must normally start after a user interaction.
+// musicToggle.addEventListener("click", async () => {
+//   try {
+//     if (music.paused) {
+//       await music.play();
+//       musicToggle.classList.add("is-playing");
+//       musicLabel.textContent = "On";
+//       musicToggle.setAttribute("aria-label", "Pause background music");
+//     } else {
+//       music.pause();
+//       musicToggle.classList.remove("is-playing");
+//       musicLabel.textContent = "Music";
+//       musicToggle.setAttribute("aria-label", "Play background music");
+//     }
+//   } catch (error) {
+//     musicLabel.textContent = "Add music";
+//     console.warn("Music could not start:", error);
+//   }
+// });
+
+
+
+
+async function playBackgroundMusic() {
+  try {
+    await music.play();
+
+    musicToggle.classList.add("is-playing");
+    musicLabel.textContent = "On";
+    musicToggle.setAttribute("aria-label", "Pause background music");
+
+  } catch (error) {
+    console.log("Music playback is waiting for user interaction.");
+  }
+}
+
+// Attempt autoplay when the page loads
+playBackgroundMusic();
+
+// Retry when the visitor first interacts anywhere on the page
+document.addEventListener("click", playBackgroundMusic, { once: true });
+
+// Music toggle button
 musicToggle.addEventListener("click", async () => {
   try {
     if (music.paused) {
-      await music.play();
-      musicToggle.classList.add("is-playing");
-      musicLabel.textContent = "On";
-      musicToggle.setAttribute("aria-label", "Pause background music");
+      await playBackgroundMusic();
     } else {
       music.pause();
       musicToggle.classList.remove("is-playing");
@@ -40,10 +79,12 @@ musicToggle.addEventListener("click", async () => {
       musicToggle.setAttribute("aria-label", "Play background music");
     }
   } catch (error) {
-    musicLabel.textContent = "Add music";
     console.warn("Music could not start:", error);
   }
 });
+
+
+
 
 // If the real wedding video is not present yet, the CSS fallback remains visible.
 // Once wedding.mp4 is added, the browser will use it automatically.
