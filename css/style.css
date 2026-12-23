@@ -742,3 +742,107 @@ a {
     transform: translateY(70px);
   }
 }
+
+
+
+/* INVITATION COVER */
+
+body.invite-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.invitation-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(ellipse at center, #fffaf4 0%, #f6e9e1 100%);
+  text-align: center;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.cover-content {
+  width: 100%;
+  max-width: 500px;
+  animation: coverFadeIn 1.5s ease both;
+}
+
+.cover-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a47b68;
+  margin-bottom: 35px;
+}
+
+.cover-content h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(42px, 10vw, 65px);
+  font-weight: 500;
+  color: #795b50;
+  margin: 0;
+}
+
+.cover-content h1 span {
+  color: #b17a62;
+  padding: 0 7px;
+  font-style: italic;
+}
+
+.cover-divider {
+  width: 55px;
+  height: 1px;
+  background: #c9a58e;
+  margin: 28px auto;
+}
+
+.cover-invite {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  color: #8c7063;
+}
+
+.cover-date {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a47b68;
+  margin-top: 15px;
+}
+
+.open-invitation {
+  margin-top: 55px;
+  padding: 13px 28px;
+  border: 1px solid #b9957e;
+  border-radius: 40px;
+  background: transparent;
+  color: #795b50;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.open-arrow {
+  margin-left: 10px;
+}
+
+.invitation-cover.is-opening {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes coverFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
