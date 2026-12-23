@@ -48,6 +48,52 @@ revealElements.forEach((element) => observer.observe(element));
 
 
 
+// async function playBackgroundMusic() {
+//   try {
+//     await music.play();
+
+//     musicToggle.classList.add("is-playing");
+//     musicLabel.textContent = "On";
+//     musicToggle.setAttribute("aria-label", "Pause background music");
+
+//   } catch (error) {
+//     console.log("Music playback is waiting for user interaction.");
+//   }
+// }
+
+// // Attempt autoplay when the page loads
+// playBackgroundMusic();
+
+// // Retry when the visitor first interacts anywhere on the page
+// document.addEventListener("click", playBackgroundMusic, { once: true });
+
+// // Music toggle button
+// musicToggle.addEventListener("click", async () => {
+//   try {
+//     if (music.paused) {
+//       await playBackgroundMusic();
+//     } else {
+//       music.pause();
+//       musicToggle.classList.remove("is-playing");
+//       musicLabel.textContent = "Music";
+//       musicToggle.setAttribute("aria-label", "Play background music");
+//     }
+//   } catch (error) {
+//     console.warn("Music could not start:", error);
+//   }
+// });
+
+
+
+
+// // If the real wedding video is not present yet, the CSS fallback remains visible.
+// // Once wedding.mp4 is added, the browser will use it automatically.
+// heroVideo.addEventListener("error", () => {
+//   heroVideo.style.display = "none";
+// });
+
+
+
 async function playBackgroundMusic() {
   try {
     await music.play();
@@ -56,41 +102,48 @@ async function playBackgroundMusic() {
     musicLabel.textContent = "On";
     musicToggle.setAttribute("aria-label", "Pause background music");
 
+    return true;
   } catch (error) {
     console.log("Music playback is waiting for user interaction.");
+    return false;
   }
 }
 
-// Attempt autoplay when the page loads
-playBackgroundMusic();
+// Open the invitation and start the music
+const invitationCover = document.getElementById("invitationCover");
+const openInvitation = document.getElementById("openInvitation");
 
-// Retry when the visitor first interacts anywhere on the page
-document.addEventListener("click", playBackgroundMusic, { once: true });
+openInvitation.addEventListener("click", async () => {
+  // Start music directly from the visitor's tap
+  const musicStarted = playBackgroundMusic();
 
-// Music toggle button
+  // Begin opening the invitation
+  invitationCover.classList.add("is-opening");
+  document.body.classList.remove("invite-locked");
+  document.documentElement.style.overflow = "";
+
+  // Remove the cover after its fade-out animation
+  setTimeout(() => {
+    invitationCover.remove();
+  }, 1000);
+
+  await musicStarted;
+});
+
+// Existing music toggle
 musicToggle.addEventListener("click", async () => {
-  try {
-    if (music.paused) {
-      await playBackgroundMusic();
-    } else {
-      music.pause();
-      musicToggle.classList.remove("is-playing");
-      musicLabel.textContent = "Music";
-      musicToggle.setAttribute("aria-label", "Play background music");
-    }
-  } catch (error) {
-    console.warn("Music could not start:", error);
+  if (music.paused) {
+    await playBackgroundMusic();
+  } else {
+    music.pause();
+
+    musicToggle.classList.remove("is-playing");
+    musicLabel.textContent = "Music";
+    musicToggle.setAttribute("aria-label", "Play background music");
   }
 });
 
 
-
-
-// If the real wedding video is not present yet, the CSS fallback remains visible.
-// Once wedding.mp4 is added, the browser will use it automatically.
-heroVideo.addEventListener("error", () => {
-  heroVideo.style.display = "none";
-});
 
 // Countdown.
 const countdown = document.getElementById("countdown");
